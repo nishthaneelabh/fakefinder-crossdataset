@@ -21,7 +21,7 @@ Random Forest, mean of 5 random splits, F1 for the fake class:
 
 - **Accuracy collapses across datasets.** Trained on InstaFake, Random Forest misses about 40% of Kaggle's fakes. XGBoost behaves the same (F1 0.754). Logistic Regression transfers better (0.836).
 - **The ranking survives; the threshold doesn't.** ROC-AUC stays around 0.96. Re-tuning only the decision threshold on a small labelled sample recovers most of the loss without retraining.
-- **Why:** "fake" means different things in the two collections. InstaFake's fakes follow many accounts (median 1,446 following), while Kaggle's fakes follow few (median 76). SHAP shows the InstaFake model leans on the followers/following ratio (30% of importance), but the Kaggle model relies on followers, digits in the username and bio length.
+- **Why:** "fake" means different things in the two collections. InstaFake's fakes follow many accounts (median 1,447 following), while Kaggle's fakes follow few (median 76). SHAP shows the InstaFake model leans on the followers/following ratio (30% of importance), but the Kaggle model relies on followers, digits in the username and bio length.
 - The reverse direction (Kaggle → InstaFake) also drops: Random Forest F1 0.787.
 
 Full tables: `results/cross_dataset.csv`. Charts: `results/figures/cross_dataset_f1.png`, `dataset_shift.png`, `shap_by_dataset.png`.

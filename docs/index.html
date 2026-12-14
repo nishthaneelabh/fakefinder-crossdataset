@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FakeFinder project</title>
-<meta name="claude:search" content="Project website for FakeFinder, a student machine learning project that detects fake Instagram accounts from public profile numbers. Visitors type in an account's posts, followers and following and get a fake-or-real estimate with the top reasons. It also shows how the system works, model results, what gives fake accounts away, and the plan for an Indian dataset. Looks like a clean product landing page with a steel-grey control panel and red alarm accents.">
+<title>FakeFinder cross-dataset study</title>
+<meta name="claude:search" content="Project website for FakeFinder, a student machine learning study of whether fake Instagram account detectors still work on a different dataset. Visitors type in an account's posts, followers and following and get a fake-or-real estimate with the top reasons. It also shows the cross-dataset results, why detectors fail on new data, and how the system works. Looks like a clean product landing page with a steel-grey control panel and red alarm accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -39,7 +39,7 @@ nav .gh{color:var(--ink);font-weight:600;border:1.5px solid var(--ink);border-ra
   <a class="opt" href="#check">Check an account</a>
   <a class="opt" href="#how">How it works</a>
   <a class="opt" href="#results">Results</a>
-  <a class="opt" href="#india">Indian data</a>
+  <a class="opt" href="#india">Why it fails</a>
   <a class="gh" href="https://github.com/nishthaneelabh/fakefinder-crossdataset">GitHub</a>
 </div></nav>
 
@@ -83,12 +83,12 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 <section class="band" id="check"><div class="wrap hero">
   <div>
     <h1>Is this Instagram account real?</h1>
-    <p>FakeFinder reads the numbers anyone can see on a public profile and estimates whether the account is fake. It also tells you why.</p>
+    <p>FakeFinder reads the numbers anyone can see on a public profile and estimates whether the account is fake, with reasons. Our research asks whether detectors like this still work on accounts from a different dataset. Mostly, they don't.</p>
     <p>Try one of the examples, or type in an account you're curious about. Nothing you type leaves this page.</p>
     <div class="facts">
-      <div><strong>1,194</strong>accounts in training data</div>
-      <div><strong>0.949</strong>best F1 score so far</div>
-      <div><strong>14</strong>profile features</div>
+      <div><strong>0.90</strong>F1 on its own dataset</div>
+      <div><strong style="color:var(--red)">0.75</strong>F1 on a new dataset</div>
+      <div><strong>40%</strong>of new fakes missed</div>
     </div>
   </div>
   <form class="console" id="f" autocomplete="off">
@@ -127,12 +127,12 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 @media(max-width:700px){#problem .row{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="problem"><div class="wrap">
-  <h2>India has the most Instagram users, and no detector built for them</h2>
-  <p class="lead">Fake accounts inflate follower counts, run giveaway and investment scams, and make brands pay for audiences that don't exist. Every public Instagram fake-account dataset we found was collected outside India.</p>
+  <h2>Detectors are only ever tested on their own data</h2>
+  <p class="lead">Fake accounts inflate follower counts, run scams and make brands pay for audiences that don't exist. Published detectors report accuracy above 90%, but always on a held-out slice of the same dataset they learned from. Real platforms use them on new kinds of accounts, in markets like India with no labelled data of their own.</p>
   <div class="row">
     <div><strong>480.55M</strong><p>Instagram users in India, the largest audience of any country (October 2025).</p></div>
     <div><strong>≈95M</strong><p>Instagram accounts estimated to be automated in a 2018 industry study.</p></div>
-    <div><strong>24</strong><p>studies reviewed. None test on Indian accounts, and most give no reason for a verdict.</p></div>
+    <div><strong>24</strong><p>studies reviewed. None tests an Instagram detector on a second dataset, and most give no reason for a verdict.</p></div>
   </div>
   <small>Sources: Statista / DataReportal (Oct 2025); Ghost Data estimate cited by Akyon &amp; Kalfaoglu (2019).</small>
 </div></section>
@@ -149,14 +149,14 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 </style>
 <section class="band" id="how"><div class="wrap">
   <h2>From a profile to an explained verdict</h2>
-  <p class="lead">Eight steps, all built with free tools in Python. Every number is typed by hand from public profiles; nothing is scraped.</p>
+  <p class="lead">Eight steps, all built with free tools in Python, on two public datasets. Nothing is scraped.</p>
   <ol class="steps">
-    <li><b>Collect</b><span>The public InstaFake dataset, plus Indian profiles gathered by hand.</span></li>
-    <li><b>Label</b><span>Two team members mark each Indian account separately; disagreements are dropped.</span></li>
+    <li><b>Collect</b><span>Two public datasets collected separately: InstaFake (1,194 accounts) and Kaggle (696).</span></li>
+    <li><b>Align</b><span>Map both onto the 12 profile features they share.</span></li>
     <li><b>Features</b><span>8 profile numbers plus 6 derived ones, like followers ÷ following.</span></li>
     <li><b>Balance</b><span>Only 17% of accounts are fake, so SMOTE adds examples, in training only.</span></li>
     <li><b>Train</b><span>Five models: Logistic Regression, Decision Tree, Random Forest, XGBoost, MLP.</span></li>
-    <li><b>Evaluate</b><span>A held-out test set and 5-fold cross-validation.</span></li>
+    <li><b>Evaluate</b><span>On the same dataset, then on the other one, over 5 random splits.</span></li>
     <li><b>Explain</b><span>SHAP shows which features pushed each decision.</span></li>
     <li><b>Check</b><span>This page and a Streamlit app give a verdict with reasons.</span></li>
   </ol>
@@ -169,6 +169,13 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(-
 .bars .t{height:26px;background:var(--steel);border-radius:3px;overflow:hidden}
 .bars .t i{display:block;height:100%;background:var(--mute)}
 .bars li.top .t i{background:var(--red)}
+.multi{list-style:none;margin:0;padding:0}
+.multi li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.multi .g{display:grid;gap:3px}
+.multi .g div{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:13px}
+.multi .g i{display:block;height:9px;border-radius:2px}
+.m1::before,.c1{background:var(--red)!important}.m2::before,.c2{background:var(--ink)!important}.m3::before,.c3{background:var(--mute)!important}
+.big{font:700 clamp(30px,4vw,44px)/1.1 "Inter Tight",sans-serif;color:var(--red);margin:4px 0 8px}
 .bars b{font-weight:600;text-align:right}
 .cap{font-size:14px;color:var(--mute);margin:0 0 8px}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -186,22 +193,20 @@ td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
 @media(max-width:460px){.bars li,.pair li{grid-template-columns:7.2em minmax(0,1fr) 3.4em}.pair li{grid-template-columns:7.2em minmax(0,1fr) 6em}}
 </style>
 <section class="band" id="results"><div class="wrap">
-  <h2>Random Forest catches 37 of 40 unseen fakes</h2>
-  <p class="lead">Results on the public InstaFake dataset: 1,194 accounts, 200 fake. The test set holds 239 accounts the models never saw. With only 40 fakes in it, one account moves F1 by about 0.02, so cross-validated F1 is the steadier comparison.</p>
+  <h2>On a new dataset, Random Forest misses 40% of fakes</h2>
+  <p class="lead">Models trained on InstaFake and tested on 696 Kaggle accounts collected separately. Every number is the mean of 5 random splits, with 30% of the Kaggle data always held out.</p>
   <div class="res">
     <div>
-      <p class="cap">F1 score on the held-out test set</p>
-      <ul class="bars" id="f1bars"></ul>
-      <p class="cap" style="margin-top:26px">Effect of the derived features (F1, test set)</p>
-      <div class="key"><span>Raw features only</span><span class="b">Raw + derived (our setup)</span></div>
-      <ul class="bars pair" id="ablbars"></ul>
+      <p class="cap">F1 on unseen Kaggle accounts (first row: on InstaFake itself). Bars start at 0.50.</p>
+      <div class="key"><span class="m1">Random Forest</span><span class="m2">XGBoost</span><span class="m3">Logistic Regression</span></div>
+      <ul class="multi" id="xbars"></ul>
     </div>
     <div>
-      <p class="cap">Steadier measures</p>
-      <table><thead><tr><th>Model</th><th>ROC-AUC</th><th>CV F1</th></tr></thead><tbody id="mtab"></tbody></table>
-      <p class="cap" style="margin-top:16px">After hyperparameter tuning, XGBoost reaches the best cross-validated F1, 0.905, so the Python app uses it.</p>
-      <p class="cap" style="margin-top:22px">What gives a fake away (mean SHAP impact, Random Forest)</p>
-      <ul class="bars" id="shapbars"></ul>
+      <p class="cap">The cheap fix</p>
+      <p class="big">0.749 → 0.873</p>
+      <p class="cap">Random Forest F1 after re-tuning only its cut-off on a small labelled Kaggle sample, with no retraining. ROC-AUC on the new data stays at 0.96: the model still ranks fakes above real accounts, but the 0.5 cut-off no longer fits.</p>
+      <p class="cap" style="margin-top:22px">Within one dataset, every model looks strong (InstaFake test F1)</p>
+      <ul class="bars" id="f1bars"></ul>
     </div>
   </div>
 </div></section>
@@ -218,20 +223,21 @@ td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
 .prog{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;max-width:720px}
 .prog .t{grid-column:1/-1;height:14px;border:1.5px solid var(--bg);border-radius:7px;overflow:hidden}
 .prog .t i{display:block;height:100%;width:0;background:var(--red)}
-@media(max-width:700px){.abc{grid-template-columns:minmax(0,1fr)}}
+.why2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dk{list-style:none;margin:0;padding:0}
+.dk li{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.dk .t{display:grid;gap:3px}.dk .t i{display:block;height:10px;border-radius:2px;background:var(--bg)}.dk .t i.r{background:var(--red)}
+.dk b{font:600 14px Inter,sans-serif;text-align:right}
+@media(max-width:700px){.abc,.why2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="india"><div class="wrap">
-  <h2>Next: does a global model work on Indian accounts?</h2>
-  <p class="lead">The team is labelling 400 public Indian accounts by hand, each checked by two people. We then train the same model three ways and test all three on the same unseen Indian accounts.</p>
-  <div class="abc">
-    <div><b>A</b><h3>Global data only</h3><p>How well existing approaches work on Indian accounts.</p></div>
-    <div><b>B</b><h3>Indian data only</h3><p>How far a purely local model gets.</p></div>
-    <div><b>C</b><h3>Global + Indian</h3><p>How much adding Indian data helps. The gap between A and C is the main result.</p></div>
+  <h2>Why: each dataset's fakes look different</h2>
+  <p class="lead">The two datasets disagree about what a fake account is, so each model learns different signals. A detector that equates fakery with following too many accounts is blind to fakes that barely follow anyone.</p>
+  <div class="abc why2">
+    <div><h3>Median accounts followed</h3><ul class="dk" id="follow"></ul></div>
+    <div><h3>Share of SHAP importance</h3><ul class="dk" id="shapx"></ul><p style="margin-top:8px">White: model trained on InstaFake. Red: trained on Kaggle.</p></div>
   </div>
-  <div class="prog">
-    <span>Indian accounts labelled</span><span id="progn">0 of 400</span>
-    <div class="t"><i id="progbar"></i></div>
-  </div>
+  <p class="lead" style="margin-top:30px">Next step: the same test with an Indian dataset. The collection guide and spreadsheet are ready in the repository.</p>
 </div></section>
 
 <style>
@@ -247,14 +253,14 @@ footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-bet
   <h2>The team</h2>
   <p class="lead">A project for the Artificial Intelligence and Machine Learning course, Digital Assignment.</p>
   <div class="people">
-    <div><h3>Nishtha Neelabh</h3><p>Reg. No. 25BCE5549. Labelling guide, data collection, India-specific features</p></div>
-    <div><h3>Member 2</h3><p>Model training, evaluation, the A/B/C experiment</p></div>
+    <div><h3>Nishtha Neelabh</h3><p>Reg. No. 25BCE5549. Datasets, shared features, dataset-shift analysis</p></div>
+    <div><h3>Member 2</h3><p>Model training, evaluation, the cross-dataset experiment</p></div>
     <div><h3>Member 3</h3><p>SHAP explanations, web app, paper</p></div>
   </div>
 </div></section>
 <footer><div class="wrap">
   <span>Code, data guide and results: <a href="https://github.com/nishthaneelabh/fakefinder-crossdataset">github.com/nishthaneelabh/fakefinder-crossdataset</a></span>
-  <span>Public profile data only. No scraping. No usernames stored.</span>
+  <span>Public, anonymised datasets only. No scraping.</span>
 </div></footer>
 
 <script>
@@ -322,14 +328,12 @@ const RES = [
   {m:"MLP", f1:.847, auc:.969, cv:.843, raw:.861}
 ];
 $("f1bars").innerHTML = RES.map((r,i)=>`<li class="${i===0?'top':''}"><span>${r.m}</span><span class="t"><i style="width:${r.f1*100}%"></i></span><b>${r.f1.toFixed(3)}</b></li>`).join("");
-$("ablbars").innerHTML = RES.map(r=>`<li><span>${r.m}</span><span class="t"><i class="a" style="width:${r.raw*100}%"></i><i class="b" style="width:${r.f1*100}%"></i></span><b>${r.raw.toFixed(2)} → ${r.f1.toFixed(2)}</b></li>`).join("");
-$("mtab").innerHTML = RES.map(r=>`<tr><td>${r.m}</td><td>${r.auc.toFixed(3)}</td><td>${r.cv.toFixed(3)}</td></tr>`).join("");
-const SH = [["Followers ÷ following",.1486],["Posts (log)",.0821],["Number of posts",.0639],["Followers (log)",.0601],["Followers",.0476],["Following (log)",.0312]];
-$("shapbars").innerHTML = SH.map((s,i)=>`<li class="${i===0?'top':''}"><span>${s[0]}</span><span class="t"><i style="width:${s[1]/SH[0][1]*100}%"></i></span><b>${s[1].toFixed(3)}</b></li>`).join("");
-
-const LABELLED = 0, TARGET = 400;
-$("progn").textContent = `${LABELLED.toLocaleString("en-IN")} of ${TARGET.toLocaleString("en-IN")}`;
-$("progbar").style.width = Math.min(100, LABELLED/TARGET*100) + "%";
+const XB = [["Same dataset", 0.896, 0.902, 0.875], ["A: InstaFake only", 0.749, 0.754, 0.836], ["A + re-tuned cut-off", 0.873, 0.837, 0.876], ["B: Kaggle only", 0.936, 0.938, 0.935], ["C: both", 0.915, 0.904, 0.93]];
+$("xbars").innerHTML = XB.map(r=>`<li><span>${r[0]}</span><span class="g">${[1,2,3].map(j=>`<div><i class="c${j}" style="width:${(r[j]-0.5)/0.5*100}%"></i><span>${r[j].toFixed(2)}</span></div>`).join("")}</span></li>`).join("");
+const FO = [["InstaFake, real", 420], ["InstaFake, fake", 1447], ["Kaggle, real", 438], ["Kaggle, fake", 76]];
+$("follow").innerHTML = FO.map(r=>`<li><span>${r[0]}</span><span class="t"><i class="${r[0].endsWith("fake")?"r":""}" style="width:${r[1]/1500*100}%"></i></span><b>${r[1].toLocaleString("en-IN")}</b></li>`).join("");
+const SX = [["Followers ÷ following", 0.299, 0.112], ["Followers", 0.072, 0.15], ["Digits in username", 0.033, 0.121], ["Bio length", 0.01, 0.088], ["Number of posts", 0.137, 0.123]];
+$("shapx").innerHTML = SX.map(r=>`<li><span>${r[0]}</span><span class="t"><i style="width:${r[1]/0.3*100}%"></i><i class="r" style="width:${r[2]/0.3*100}%"></i></span><b>${Math.round(r[1]*100)}/${Math.round(r[2]*100)}%</b></li>`).join("");
 }
 </script>
 </body>
