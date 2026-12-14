@@ -4,214 +4,230 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FakeFinder cross-dataset study</title>
-<meta name="claude:search" content="Project website for FakeFinder, a student machine learning project that checks whether an Instagram account is fake. The top of the page is a working checker where you enter posts, followers and following and get a verdict with reasons. Below it, simple stat tiles, progress bars and cards explain the key finding that detectors miss many fakes on a new dataset, why, and how it was built. Navy-to-teal gradient header with white cards, in a Bootstrap style.">
+<meta name="claude:search" content="Project dashboard for FakeFinder, a student machine learning project that checks whether an Instagram account is fake. A left sidebar menu leads to panels: a working fake-account checker with verdict and reasons, stat tiles, a results panel showing detectors miss many fakes on a new dataset, why it happens, how it works, and the team. Admin-dashboard look with a navy sidebar and white cards.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--ff-navy:#0b2545;--ff-blue:#13557f;--ff-teal:#0fa3a3;--ff-teal-dark:#0b8282;--ff-red:#e5484d;--ff-bg:#f4f8fb;--ff-card:#fff;--ff-border:#e1e8ef;--ff-muted:#5f7184;--ff-ink:#1d2b3a;
+:root{--ff-navy:#0b2545;--ff-blue:#13557f;--ff-teal:#0fa3a3;--ff-teal-dark:#0b8282;--ff-red:#e5484d;--ff-bg:#f4f8fb;--ff-card:#fff;--ff-border:#e1e8ef;--ff-muted:#5f7184;--ff-ink:#1d2b3a;--ff-soft:#f7fafc;
   --bs-body-font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-:root[data-theme=dark]{--ff-bg:#0c1520;--ff-card:#132131;--ff-border:#22344a;--ff-muted:#9db0c4;--ff-ink:#e6eef6}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ff-bg:#0c1520;--ff-card:#132131;--ff-border:#22344a;--ff-muted:#9db0c4;--ff-ink:#e6eef6}}
+:root[data-theme=dark]{--ff-bg:#0c1520;--ff-card:#132131;--ff-border:#22344a;--ff-muted:#9db0c4;--ff-ink:#e6eef6;--ff-soft:#0f1b28}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ff-bg:#0c1520;--ff-card:#132131;--ff-border:#22344a;--ff-muted:#9db0c4;--ff-ink:#e6eef6;--ff-soft:#0f1b28}}
+html,body{height:100%}
 body{background:var(--ff-bg);color:var(--ff-ink);overflow-x:clip}
-html{scroll-padding-top:72px}
 .ff-muted{color:var(--ff-muted)}
-.ff-title{font-weight:700;color:var(--ff-ink);letter-spacing:-.01em}
 .ff-card{background:var(--ff-card);border:1px solid var(--ff-border);border-radius:14px;box-shadow:0 1px 3px rgba(16,42,67,.05);color:var(--ff-ink)}
-.ff-hover{transition:transform .15s ease,box-shadow .15s ease}
-.ff-hover:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(16,42,67,.12)}
-.ff-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:rgba(15,163,163,.14);color:var(--ff-teal-dark)}
+.ff-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.25rem;background:rgba(15,163,163,.14);color:var(--ff-teal-dark);flex-shrink:0}
 .ff-icon.blue{background:rgba(19,85,127,.12);color:var(--ff-blue)}
 .ff-icon.red{background:rgba(229,72,77,.12);color:var(--ff-red)}
 .ff-icon.amber{background:rgba(255,193,7,.18);color:#a07800}
 .btn-teal{background:var(--ff-teal);border-color:var(--ff-teal);color:#fff}
 .btn-teal:hover,.btn-teal:focus{background:var(--ff-teal-dark);border-color:var(--ff-teal-dark);color:#fff}
+.text-teal{color:#5fe0d8!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.ff-navbar{background:linear-gradient(90deg,var(--ff-navy),var(--ff-blue));box-shadow:0 2px 12px rgba(11,37,69,.25)}
-.text-teal{color:#5fe0d8!important}
+.ff-shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%;background:linear-gradient(90deg,var(--ff-blue) 250px,transparent 250px)}
+.ff-side{background:linear-gradient(180deg,var(--ff-navy),var(--ff-blue));color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 16px}
+.ff-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;text-decoration:none;color:#fff;padding:4px 8px 22px}
+.ff-nav{display:flex;flex-direction:column;gap:4px}
+.ff-nav a{display:flex;align-items:center;gap:12px;color:#c9d8e6;text-decoration:none;border-radius:10px;padding:10px 12px;font-weight:500;min-height:44px}
+.ff-nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.ff-nav a.active{background:rgba(255,255,255,.16);color:#fff}
+.ff-nav a.active i{color:#5fe0d8}
+.ff-side .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#8fb0cc;padding:0 12px;margin:6px 0 6px}
+.ff-side .foot{margin-top:auto;font-size:.85rem;color:#b8c7d6;padding:12px;border-radius:12px;background:rgba(255,255,255,.07)}
+.ff-main{padding:24px clamp(16px,3vw,36px) 40px;min-width:0}
+.ff-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.ff-top h1{font-size:1.6rem;font-weight:700;margin:0;letter-spacing:-.01em}
+.ff-panel{scroll-margin-top:20px;margin-bottom:28px}
+.ff-panel>h2{font-size:1.15rem;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.ff-panel>p.sub{color:var(--ff-muted);margin:0 0 14px;font-size:.95rem}
+@media (max-width:991px){
+  .ff-shell{grid-template-columns:minmax(0,1fr);background:none}
+  .ff-side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 14px}
+  .ff-brand{padding:0;font-size:1.05rem;flex-shrink:0}
+  .ff-side .label,.ff-side .foot{display:none}
+  .ff-nav{flex-direction:row;overflow-x:auto;gap:2px;scrollbar-width:none}
+  .ff-nav a{white-space:nowrap;padding:8px 10px;gap:6px;font-size:.9rem}
+  .ff-panel{scroll-margin-top:70px}
+}
 </style>
-<nav class="navbar navbar-expand-md navbar-dark ff-navbar sticky-top">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center gap-2 fw-semibold" href="#check"><i class="bi bi-shield-check fs-4 text-teal"></i><span>Fake<span class="text-teal">Finder</span></span></a>
-    <div class="d-flex align-items-center gap-1 ms-auto">
-      <a class="nav-link text-white-50 px-2 d-none d-md-inline" href="#results">Results</a>
-      <a class="nav-link text-white-50 px-2 d-none d-md-inline" href="#why">Why</a>
-      <a class="nav-link text-white-50 px-2 d-none d-md-inline" href="#how">How it works</a>
-      <a class="btn btn-teal btn-sm ms-2" href="https://github.com/nishthaneelabh/fakefinder-crossdataset"><i class="bi bi-github"></i> GitHub</a>
+
+<div class="ff-shell">
+<aside class="ff-side">
+  <a class="ff-brand" href="#checker"><i class="bi bi-shield-check text-teal fs-4"></i><span>Fake<span class="text-teal">Finder</span></span></a>
+  <div class="label">Menu</div>
+  <nav class="ff-nav" id="nav">
+    <a href="#checker" class="active"><i class="bi bi-search"></i><span>Checker</span></a>
+    <a href="#results"><i class="bi bi-bar-chart-line"></i><span>Results</span></a>
+    <a href="#why"><i class="bi bi-lightbulb"></i><span>Why</span></a>
+    <a href="#how"><i class="bi bi-diagram-3"></i><span>How it works</span></a>
+    <a href="#about"><i class="bi bi-people"></i><span>About</span></a>
+    <a href="https://github.com/nishthaneelabh/fakefinder-crossdataset"><i class="bi bi-github"></i><span>GitHub</span></a>
+  </nav>
+  <div class="foot"><div class="fw-semibold text-white mb-1">AI &amp; ML project</div>Do fake-account detectors work beyond their own dataset?</div>
+</aside>
+
+<main class="ff-main">
+  <div class="ff-top">
+    <div>
+      <div class="small ff-muted">FakeFinder · Dashboard</div>
+      <h1>Is this Instagram account fake?</h1>
     </div>
+    <span class="badge rounded-pill text-bg-light border px-3 py-2"><i class="bi bi-cpu text-success"></i> Model ready · runs in your browser</span>
   </div>
-</nav>
 
 <style>
-.ff-hero{background:radial-gradient(1200px 400px at 80% -20%,rgba(15,163,163,.35),transparent),linear-gradient(135deg,var(--ff-navy) 0%,var(--ff-blue) 60%,var(--ff-teal) 130%);color:#fff;border-radius:0 0 28px 28px}
-.ff-hero h1{font-weight:700;letter-spacing:-.02em}
-.ff-hero .lead{color:#d3e4f2}
-.ff-flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.ff-flow span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.3rem .85rem;font-size:.9rem}
 .ff-checker .form-control{border-radius:10px;min-height:46px;font-size:16px;background:var(--ff-card);color:var(--ff-ink);border-color:var(--ff-border)}
 .ff-checker .form-control:focus{border-color:var(--ff-teal);box-shadow:0 0 0 .2rem rgba(15,163,163,.2)}
-.ff-checker .form-label{font-size:.85rem;font-weight:600;color:var(--ff-muted);margin-bottom:.3rem}
-.ff-chip{border:1px solid var(--ff-border);background:var(--ff-bg);color:var(--ff-ink);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;min-height:40px}
+.ff-checker .form-label{font-size:.8rem;font-weight:600;color:var(--ff-muted);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.03em}
+.ff-chip{border:1px solid var(--ff-border);background:var(--ff-soft);color:var(--ff-ink);border-radius:999px;padding:.4rem .95rem;font-size:.9rem;min-height:40px}
 .ff-chip:hover,.ff-chip.on{border-color:var(--ff-teal);box-shadow:0 0 0 .15rem rgba(15,163,163,.18)}
-.ff-result{border-radius:14px;padding:1.25rem;background:var(--ff-bg);border:1px solid var(--ff-border);height:100%}
-.ff-pct{font-size:3.2rem;font-weight:700;line-height:1}
+.form-check-input:checked{background-color:var(--ff-teal);border-color:var(--ff-teal)}
+.ff-result{padding:1.4rem}
+.ff-pct{font-size:3.4rem;font-weight:700;line-height:1}
 .ff-result.fake .ff-pct,.ff-result.fake .ff-verdict{color:var(--ff-red)}
 .ff-result.real .ff-pct,.ff-result.real .ff-verdict{color:var(--ff-teal-dark)}
 .ff-verdict{font-weight:700;font-size:1.15rem}
 .ff-result .progress{height:10px;border-radius:5px;background:var(--ff-border)}
 .ff-result.fake .progress-bar{background:var(--ff-red)}.ff-result.real .progress-bar{background:var(--ff-teal)}
 .ff-reasons{list-style:none;padding:0;margin:0}
-.ff-reasons li{display:flex;justify-content:space-between;gap:.75rem;padding:.5rem 0;border-top:1px solid var(--ff-border);font-size:.9rem}
+.ff-reasons li{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.55rem 0;border-top:1px solid var(--ff-border);font-size:.92rem}
 .ff-reasons li span:first-child{flex:1 1 auto}
-.ff-reasons .tag{flex:0 0 auto;align-self:center;font-weight:600;white-space:nowrap;font-size:.78rem;border-radius:999px;padding:.15rem .6rem}
+.ff-reasons .tag{flex:0 0 auto;font-weight:600;white-space:nowrap;font-size:.78rem;border-radius:999px;padding:.15rem .6rem}
 .ff-reasons .tag.f{background:rgba(229,72,77,.12);color:var(--ff-red)}
 .ff-reasons .tag.r{background:rgba(15,163,163,.14);color:var(--ff-teal-dark)}
-.form-check-input:checked{background-color:var(--ff-teal);border-color:var(--ff-teal)}
 </style>
-<section class="ff-hero py-5 mb-5" id="check">
-  <div class="container py-lg-3">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-4">
-        <span class="badge rounded-pill text-bg-light text-uppercase mb-3">AI &amp; ML project · Explainable</span>
-        <h1 class="display-5 mb-3">Is this Instagram account fake?</h1>
-        <p class="lead mb-4">Enter the numbers from any public profile. FakeFinder estimates the chance it's fake and tells you why.</p>
-        <div class="ff-flow mb-2">
-          <span><i class="bi bi-person-badge"></i> Profile numbers</span><i class="bi bi-arrow-right"></i>
-          <span><i class="bi bi-cpu"></i> AI model</span><i class="bi bi-arrow-right"></i>
-          <span><i class="bi bi-check2-circle"></i> Verdict + reasons</span>
-        </div>
-      </div>
-      <div class="col-lg-8">
-        <form class="ff-card ff-checker p-3 p-md-4" id="f" autocomplete="off">
+  <section class="ff-panel" id="checker">
+    <div class="row g-3">
+      <div class="col-xl-7">
+        <form class="ff-card ff-checker p-4 h-100" id="f" autocomplete="off">
+          <div class="d-flex align-items-center gap-2 mb-3"><div class="ff-icon"><i class="bi bi-person-badge"></i></div><div><div class="fw-bold">Profile details</div><div class="small ff-muted">Copy the numbers from a public profile</div></div></div>
           <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
-            <span class="small ff-muted me-1">Try an example:</span>
+            <span class="small ff-muted me-1">Examples:</span>
             <button type="button" class="ff-chip" data-p="fake">Likely fake</button>
             <button type="button" class="ff-chip" data-p="real">Everyday user</button>
             <button type="button" class="ff-chip" data-p="edge">Borderline</button>
           </div>
           <div class="row g-3">
-            <div class="col-md-6">
-              <div class="row g-2">
-                <div class="col-4"><label class="form-label" for="posts">Posts</label><input class="form-control" id="posts" type="number" min="0" inputmode="numeric"></div>
-                <div class="col-4"><label class="form-label" for="followers">Followers</label><input class="form-control" id="followers" type="number" min="0" inputmode="numeric"></div>
-                <div class="col-4"><label class="form-label" for="following">Following</label><input class="form-control" id="following" type="number" min="0" inputmode="numeric"></div>
-                <div class="col-8"><label class="form-label" for="user">Username</label><input class="form-control" id="user" type="text" spellcheck="false"></div>
-                <div class="col-4"><label class="form-label" for="bio">Bio length</label><input class="form-control" id="bio" type="number" min="0" inputmode="numeric"></div>
-                <div class="col-12 d-flex flex-wrap gap-3 pt-1">
-                  <div class="form-check"><input class="form-check-input" type="checkbox" id="pic"><label class="form-check-label" for="pic">Has a profile picture</label></div>
-                  <div class="form-check"><input class="form-check-input" type="checkbox" id="priv"><label class="form-check-label" for="priv">Private account</label></div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div class="ff-result" id="out" aria-live="polite">
-                <div class="small ff-muted mb-1">Chance of being fake</div>
-                <div class="ff-pct" id="pct">–</div>
-                <div class="ff-verdict mb-2" id="ver">Enter a profile</div>
-                <div class="progress mb-3" role="progressbar" aria-label="Chance of being fake"><div class="progress-bar" id="bar" style="width:0%"></div></div>
-                <div class="small fw-semibold mb-1">Top reasons</div>
-                <ul class="ff-reasons" id="reasons"></ul>
-              </div>
+            <div class="col-4"><label class="form-label" for="posts">Posts</label><input class="form-control" id="posts" type="number" min="0" inputmode="numeric"></div>
+            <div class="col-4"><label class="form-label" for="followers">Followers</label><input class="form-control" id="followers" type="number" min="0" inputmode="numeric"></div>
+            <div class="col-4"><label class="form-label" for="following">Following</label><input class="form-control" id="following" type="number" min="0" inputmode="numeric"></div>
+            <div class="col-8"><label class="form-label" for="user">Username</label><input class="form-control" id="user" type="text" spellcheck="false"></div>
+            <div class="col-4"><label class="form-label" for="bio">Bio length</label><input class="form-control" id="bio" type="number" min="0" inputmode="numeric"></div>
+            <div class="col-12 d-flex flex-wrap gap-4">
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="pic"><label class="form-check-label" for="pic">Has a profile picture</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="priv"><label class="form-check-label" for="priv">Private account</label></div>
             </div>
           </div>
-          <p class="small ff-muted mb-0 mt-3"><i class="bi bi-info-circle"></i> An estimate, not a verdict. Runs in your browser; nothing is sent anywhere.</p>
         </form>
       </div>
-    </div>
-  </div>
-</section>
-
-<style>
-.ff-stat{padding:1.1rem 1.25rem}
-.ff-stat .value{font-size:1.75rem;font-weight:700;color:var(--ff-ink);line-height:1.1}
-.ff-stat .label{color:var(--ff-muted);font-size:.85rem}
-</style>
-<section class="container mb-5">
-  <div class="row g-3">
-    <div class="col-6 col-lg-3"><div class="ff-card ff-stat h-100"><div class="ff-icon mb-2"><i class="bi bi-database"></i></div><div class="value">1,890</div><div class="label">accounts from 2 public datasets</div></div></div>
-    <div class="col-6 col-lg-3"><div class="ff-card ff-stat h-100"><div class="ff-icon blue mb-2"><i class="bi bi-cpu"></i></div><div class="value">5</div><div class="label">AI models compared</div></div></div>
-    <div class="col-6 col-lg-3"><div class="ff-card ff-stat h-100"><div class="ff-icon red mb-2"><i class="bi bi-graph-down-arrow"></i></div><div class="value">90 → 75</div><div class="label">score on a new dataset</div></div></div>
-    <div class="col-6 col-lg-3"><div class="ff-card ff-stat h-100"><div class="ff-icon amber mb-2"><i class="bi bi-journal-text"></i></div><div class="value">24</div><div class="label">research papers reviewed</div></div></div>
-  </div>
-</section>
-
-<style>
-.ff-bars .row-l{font-weight:600}
-.ff-bars .progress{height:14px;border-radius:7px;background:var(--ff-bg)}
-.ff-bars .pb-base{background:var(--ff-blue)}.ff-bars .pb-bad{background:var(--ff-red)}.ff-bars .pb-fix{background:var(--ff-teal)}
-.ff-bars .val{font-weight:700;font-size:1.2rem;min-width:2.4em;text-align:right}
-</style>
-<section class="container mb-5" id="results">
-  <h2 class="ff-title h3 mb-1">What we found</h2>
-  <p class="ff-muted mb-4">Most research tests a detector on the same kind of accounts it learned from. We tested it on a different set of accounts.</p>
-  <div class="row g-3">
-    <div class="col-lg-7">
-      <div class="ff-card p-4 h-100 ff-bars">
-        <div class="d-flex justify-content-between align-items-baseline mb-3"><h3 class="h6 fw-bold mb-0">Score out of 100 (higher is better)</h3><span class="small ff-muted">Random Forest model</span></div>
-        <div id="bars"></div>
-        <p class="small ff-muted mb-0 mt-2">Score = F1 × 100, average of 5 runs. Full tables on GitHub.</p>
-      </div>
-    </div>
-    <div class="col-lg-5 d-flex flex-column gap-3">
-      <div class="ff-card ff-hover p-4"><div class="d-flex gap-3"><div class="ff-icon red flex-shrink-0"><i class="bi bi-exclamation-triangle"></i></div><div><h3 class="h6 fw-bold">What goes wrong</h3><p class="ff-muted small mb-0">On new accounts the model misses about 4 in 10 fakes. When it does say "fake", it's almost always right.</p></div></div></div>
-      <div class="ff-card ff-hover p-4"><div class="d-flex gap-3"><div class="ff-icon flex-shrink-0"><i class="bi bi-sliders"></i></div><div><h3 class="h6 fw-bold">The easy fix</h3><p class="ff-muted small mb-0">Check a small sample of the new accounts by hand and adjust how strict the model is. The score goes back up to 87.</p></div></div></div>
-    </div>
-  </div>
-</section>
-
-<style>
-.ff-big{font-size:3rem;font-weight:700;line-height:1}
-</style>
-<section class="container mb-5" id="why">
-  <h2 class="ff-title h3 mb-1">Why it happens</h2>
-  <p class="ff-muted mb-4">The model learned one main clue: fake accounts follow lots of people. That's true in one dataset, but not the other.</p>
-  <div class="row g-3">
-    <div class="col-md-6"><div class="ff-card ff-hover p-4 h-100"><div class="d-flex justify-content-between align-items-start mb-2"><span class="badge rounded-pill text-bg-light border">Dataset 1 · InstaFake</span><div class="ff-icon blue"><i class="bi bi-people"></i></div></div><div class="ff-big" style="color:var(--ff-blue)">1,447</div><p class="ff-muted mb-0">accounts followed by a typical fake (real users follow about 420)</p></div></div>
-    <div class="col-md-6"><div class="ff-card ff-hover p-4 h-100"><div class="d-flex justify-content-between align-items-start mb-2"><span class="badge rounded-pill text-bg-light border">Dataset 2 · Kaggle</span><div class="ff-icon red"><i class="bi bi-person"></i></div></div><div class="ff-big" style="color:var(--ff-red)">76</div><p class="ff-muted mb-0">accounts followed by a typical fake (real users follow about 440)</p></div></div>
-  </div>
-  <div class="ff-card p-4 mt-3"><div class="d-flex gap-3 align-items-start"><div class="ff-icon amber flex-shrink-0"><i class="bi bi-lightbulb"></i></div><p class="mb-0"><strong>Lesson:</strong> a detector that thinks "follows too many people = fake" misses fakes that don't. Before using one somewhere new, such as in India, test it on a small labelled sample of local accounts.</p></div></div>
-</section>
-
-<section class="container mb-5" id="how">
-  <h2 class="ff-title h3 mb-3">How it works</h2>
-  <div class="row g-3" id="how-cards"></div>
-</section>
-
-<section class="container mb-5">
-  <div class="ff-card p-4">
-    <div class="row align-items-center g-3">
-      <div class="col-md-7">
-        <h2 class="h5 fw-bold mb-1">Team</h2>
-        <p class="ff-muted mb-2">Artificial Intelligence and Machine Learning, Digital Assignment</p>
-        <div class="d-flex flex-wrap gap-2">
-          <span class="badge rounded-pill text-bg-light border fs-6 fw-semibold">Nishtha Neelabh · 25BCE5549</span>
-          <span class="badge rounded-pill text-bg-light border fs-6 fw-normal">Member 2</span>
-          <span class="badge rounded-pill text-bg-light border fs-6 fw-normal">Member 3</span>
+      <div class="col-xl-5">
+        <div class="ff-card ff-result h-100" id="out" aria-live="polite">
+          <div class="d-flex justify-content-between align-items-start mb-2"><div class="small ff-muted fw-semibold text-uppercase">Result</div><div class="ff-icon red" id="vicon"><i class="bi bi-exclamation-octagon"></i></div></div>
+          <div class="ff-pct" id="pct">–</div>
+          <div class="ff-verdict mb-2" id="ver">Enter a profile</div>
+          <div class="progress mb-3" role="progressbar" aria-label="Chance of being fake"><div class="progress-bar" id="bar" style="width:0%"></div></div>
+          <div class="small fw-semibold mb-1">Top reasons</div>
+          <ul class="ff-reasons" id="reasons"></ul>
+          <div class="small ff-muted mt-3"><i class="bi bi-info-circle"></i> An estimate, not a verdict. Nothing you type is sent anywhere.</div>
         </div>
       </div>
-      <div class="col-md-5 text-md-end">
-        <a class="btn btn-teal" href="https://github.com/nishthaneelabh/fakefinder-crossdataset"><i class="bi bi-github"></i> Code &amp; results</a>
-        <a class="btn btn-outline-secondary ms-1" href="https://github.com/nishthaneelabh/fakefinder-crossdataset/tree/main/reports"><i class="bi bi-file-earmark-text"></i> Paper</a>
-      </div>
     </div>
-  </div>
-</section>
+  </section>
 
 <style>
-.ff-footer{background:var(--ff-navy);color:#b8c7d6}
+.ff-stat{padding:1.1rem 1.25rem;display:flex;gap:14px;align-items:center}
+.ff-stat .value{font-size:1.55rem;font-weight:700;line-height:1.1}
+.ff-stat .label{color:var(--ff-muted);font-size:.85rem}
 </style>
-<footer class="ff-footer py-4">
-  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2 small">
-    <span>FakeFinder: do fake-account detectors work beyond their own dataset?</span>
-    <span>Python · scikit-learn · XGBoost · SHAP · public, anonymised data only</span>
-  </div>
-</footer>
+  <section class="ff-panel">
+    <div class="row g-3">
+      <div class="col-6 col-xl-3"><div class="ff-card ff-stat h-100"><div class="ff-icon"><i class="bi bi-database"></i></div><div><div class="value">1,890</div><div class="label">accounts, 2 datasets</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="ff-card ff-stat h-100"><div class="ff-icon blue"><i class="bi bi-cpu"></i></div><div><div class="value">5</div><div class="label">AI models compared</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="ff-card ff-stat h-100"><div class="ff-icon red"><i class="bi bi-graph-down-arrow"></i></div><div><div class="value">90 → 75</div><div class="label">score on new data</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="ff-card ff-stat h-100"><div class="ff-icon amber"><i class="bi bi-journal-text"></i></div><div><div class="value">24</div><div class="label">papers reviewed</div></div></div></div>
+    </div>
+  </section>
+
+<style>
+.ff-bars .progress{height:14px;border-radius:7px;background:var(--ff-soft)}
+.ff-bars .pb-base{background:var(--ff-blue)}.ff-bars .pb-bad{background:var(--ff-red)}.ff-bars .pb-fix{background:var(--ff-teal)}
+.ff-bars .val{font-weight:700;font-size:1.15rem;min-width:2.2em;text-align:right}
+</style>
+  <section class="ff-panel" id="results">
+    <h2><i class="bi bi-bar-chart-line text-primary"></i> Results</h2>
+    <p class="sub">We trained the AI on one set of accounts and tested it on a different set, collected by other people.</p>
+    <div class="row g-3">
+      <div class="col-xl-7">
+        <div class="ff-card p-4 h-100 ff-bars">
+          <div class="d-flex justify-content-between align-items-baseline mb-3"><div class="fw-bold">Score out of 100</div><span class="small ff-muted">higher is better</span></div>
+          <div id="bars"></div>
+          <div class="small ff-muted">Score = F1 × 100, Random Forest model, average of 5 runs.</div>
+        </div>
+      </div>
+      <div class="col-xl-5 d-flex flex-column gap-3">
+        <div class="ff-card p-4 flex-fill"><div class="d-flex gap-3"><div class="ff-icon red"><i class="bi bi-exclamation-triangle"></i></div><div><div class="fw-bold mb-1">What goes wrong</div><div class="ff-muted small">On new accounts it misses about 4 in 10 fakes. When it does say "fake", it's almost always right.</div></div></div></div>
+        <div class="ff-card p-4 flex-fill"><div class="d-flex gap-3"><div class="ff-icon"><i class="bi bi-sliders"></i></div><div><div class="fw-bold mb-1">The easy fix</div><div class="ff-muted small">Check a small sample of the new accounts by hand and adjust how strict the model is. The score goes back up to 87.</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.ff-big{font-size:2.8rem;font-weight:700;line-height:1}
+.ff-cmp .progress{height:12px;border-radius:6px;background:var(--ff-soft)}
+</style>
+  <section class="ff-panel" id="why">
+    <h2><i class="bi bi-lightbulb text-warning"></i> Why it happens</h2>
+    <p class="sub">The AI learned one main clue: fake accounts follow lots of people. That's true in one dataset but not the other.</p>
+    <div class="row g-3">
+      <div class="col-md-6"><div class="ff-card p-4 h-100"><div class="d-flex justify-content-between align-items-start mb-2"><span class="badge rounded-pill text-bg-light border">Dataset 1 · InstaFake</span><div class="ff-icon blue"><i class="bi bi-people"></i></div></div><div class="ff-big" style="color:var(--ff-blue)">1,447</div><div class="ff-muted mb-3">accounts followed by a typical fake</div>
+        <div class="ff-cmp small"><div class="d-flex justify-content-between"><span>Fake accounts</span><span>1,447</span></div><div class="progress mb-2"><div class="progress-bar" style="width:100%;background:var(--ff-blue)"></div></div><div class="d-flex justify-content-between"><span>Real accounts</span><span>420</span></div><div class="progress"><div class="progress-bar" style="width:29%;background:#9db0c4"></div></div></div></div></div>
+      <div class="col-md-6"><div class="ff-card p-4 h-100"><div class="d-flex justify-content-between align-items-start mb-2"><span class="badge rounded-pill text-bg-light border">Dataset 2 · Kaggle</span><div class="ff-icon red"><i class="bi bi-person"></i></div></div><div class="ff-big" style="color:var(--ff-red)">76</div><div class="ff-muted mb-3">accounts followed by a typical fake</div>
+        <div class="ff-cmp small"><div class="d-flex justify-content-between"><span>Fake accounts</span><span>76</span></div><div class="progress mb-2"><div class="progress-bar" style="width:5%;background:var(--ff-red)"></div></div><div class="d-flex justify-content-between"><span>Real accounts</span><span>438</span></div><div class="progress"><div class="progress-bar" style="width:30%;background:#9db0c4"></div></div></div></div></div>
+    </div>
+    <div class="ff-card p-4 mt-3"><div class="d-flex gap-3 align-items-start"><div class="ff-icon amber"><i class="bi bi-flag"></i></div><div><div class="fw-bold mb-1">Lesson</div><div class="ff-muted">A detector that thinks "follows too many people = fake" misses fakes that don't. Before using one somewhere new, such as in India, test it on a small labelled sample of local accounts.</div></div></div></div>
+  </section>
+
+<style>
+.ff-steps{list-style:none;margin:0;padding:0}
+.ff-steps li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--ff-border)}
+.ff-steps li:first-child{border-top:0;padding-top:0}
+.ff-steps li:last-child{padding-bottom:0}
+.ff-steps .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ff-teal);color:#fff;font-weight:700;font-size:.9rem;flex-shrink:0}
+</style>
+  <section class="ff-panel" id="how">
+    <h2><i class="bi bi-diagram-3 text-info"></i> How it works</h2>
+    <p class="sub">Five steps, built with free tools in Python.</p>
+    <div class="ff-card p-4"><ol class="ff-steps" id="steps"></ol></div>
+  </section>
+
+  <section class="ff-panel" id="about">
+    <h2><i class="bi bi-people text-success"></i> About</h2>
+    <p class="sub">Artificial Intelligence and Machine Learning, Digital Assignment.</p>
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="ff-card p-4 h-100">
+        <div class="fw-bold mb-2">Team</div>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge rounded-pill text-bg-light border fs-6 fw-semibold px-3 py-2">Nishtha Neelabh · 25BCE5549</span>
+          <span class="badge rounded-pill text-bg-light border fs-6 fw-normal px-3 py-2">Member 2</span>
+          <span class="badge rounded-pill text-bg-light border fs-6 fw-normal px-3 py-2">Member 3</span>
+        </div>
+        <div class="small ff-muted">Data: InstaFake (Akyon &amp; Kalfaoglu, 2019) and the Kaggle Instagram fake/genuine accounts dataset. Only public, anonymised data; nothing scraped.</div>
+      </div></div>
+      <div class="col-lg-5"><div class="ff-card p-4 h-100 d-flex flex-column justify-content-center gap-2">
+        <a class="btn btn-teal" href="https://github.com/nishthaneelabh/fakefinder-crossdataset"><i class="bi bi-github"></i> Code &amp; results on GitHub</a>
+        <a class="btn btn-outline-secondary" href="https://github.com/nishthaneelabh/fakefinder-crossdataset/tree/main/reports"><i class="bi bi-file-earmark-text"></i> Research paper</a>
+      </div></div>
+    </div>
+  </section>
+</main>
+</div>
 
 <script>
 {
@@ -223,17 +239,21 @@ const BARS = [
   ["New accounts, after adjusting how strict it is", 87, "pb-fix"],
   ["New accounts, after adding some to training", 92, "pb-fix"]
 ];
-$("bars").innerHTML = BARS.map(b => `<div class="mb-3"><div class="d-flex justify-content-between align-items-center mb-1"><span class="row-l small">${b[0]}</span><span class="val" style="color:${b[2] === "pb-bad" ? "var(--ff-red)" : "inherit"}">${b[1]}</span></div><div class="progress"><div class="progress-bar ${b[2]}" style="width:${b[1]}%"></div></div></div>`).join("");
+$("bars").innerHTML = BARS.map(b => `<div class="mb-3"><div class="d-flex justify-content-between align-items-center mb-1"><span class="small fw-semibold">${b[0]}</span><span class="val" style="color:${b[2] === "pb-bad" ? "var(--ff-red)" : "inherit"}">${b[1]}</span></div><div class="progress"><div class="progress-bar ${b[2]}" style="width:${b[1]}%"></div></div></div>`).join("");
 
-const HOW = [
-  ["database", "", "Two public datasets", "1,194 and 696 real and fake Instagram accounts, collected by different people."],
-  ["arrow-left-right", "blue", "Same features", "Both are reduced to the profile numbers they share: posts, followers, following, bio and username."],
-  ["cpu", "blue", "Five AI models", "From simple Logistic Regression to Random Forest and XGBoost, compared fairly."],
-  ["shuffle", "red", "Learn on one, test on the other", "Each model learns from one dataset and is scored on the other, five times over."],
-  ["search", "amber", "Explain the result", "SHAP shows which clues each model relies on, and why they stop working."],
-  ["window", "", "Checker and app", "This page and a Python app give a verdict with the top three reasons."]
+const STEPS = [
+  ["Collect two datasets", "1,194 and 696 real and fake Instagram accounts, gathered by different people."],
+  ["Use the same clues", "Both are reduced to the profile numbers they share: posts, followers, following, bio and username."],
+  ["Train five AI models", "From simple Logistic Regression to Random Forest and XGBoost."],
+  ["Learn on one, test on the other", "Each model is scored on accounts from the other dataset, five times over."],
+  ["Explain the result", "SHAP shows which clues each model relies on, and why they stop working."]
 ];
-$("how-cards").innerHTML = HOW.map(h => `<div class="col-md-6 col-lg-4"><div class="ff-card ff-hover p-4 h-100"><div class="ff-icon ${h[1]} mb-3"><i class="bi bi-${h[0]}"></i></div><h3 class="h6 fw-bold">${h[2]}</h3><p class="ff-muted small mb-0">${h[3]}</p></div></div>`).join("");
+$("steps").innerHTML = STEPS.map((s, i) => `<li><span class="n">${i + 1}</span><div><div class="fw-semibold">${s[0]}</div><div class="small ff-muted">${s[1]}</div></div></li>`).join("");
+
+// highlight the sidebar link for the section on screen
+const links = [...document.querySelectorAll("#nav a[href^='#']")];
+const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id)); }); }, {rootMargin: "-30% 0px -60% 0px"});
+["checker","results","why","how","about"].forEach(id => io.observe($(id)));
 
 // in-browser checker: 8-feature Logistic Regression (scripts/export_browser_model.py)
 const M = {"features": ["log_posts", "log_followers", "log_following", "has_profile_pic", "is_private", "bio_length", "username_length", "username_digit_share"], "mean": [2.809573, 5.341765, 6.059267, 0.922513, 0.640838, 23.692147, 11.136126, 0.043249], "scale": [1.768796, 1.373554, 1.117098, 0.267362, 0.479755, 34.109732, 2.987987, 0.109487], "coef": [-1.517831, -2.921021, 1.546033, -0.348429, -0.934097, -0.17825, -0.051948, 0.506685], "intercept": -3.10433};
@@ -267,7 +287,9 @@ function run(){
     z += v; const k = f.startsWith("log_") ? f.slice(4) : f; c[k] = (c[k] || 0) + v;
   });
   const p = 1 / (1 + Math.exp(-z)), fake = p >= 0.5;
-  $("out").className = "ff-result " + (fake ? "fake" : "real");
+  $("out").className = "ff-card ff-result h-100 " + (fake ? "fake" : "real");
+  $("vicon").className = "ff-icon " + (fake ? "red" : "");
+  $("vicon").innerHTML = fake ? '<i class="bi bi-exclamation-octagon"></i>' : '<i class="bi bi-patch-check"></i>';
   $("pct").textContent = Math.round(p * 100) + "%";
   $("ver").textContent = fake ? "Likely fake" : "Likely real";
   $("bar").style.width = (p * 100).toFixed(1) + "%";
