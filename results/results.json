@@ -1,0 +1,176 @@
+{
+  "dataset": {
+    "rows": 1194,
+    "fake": 200,
+    "real": 994
+  },
+  "model_comparison": [
+    {
+      "model": "Random Forest",
+      "accuracy": 0.9833,
+      "precision": 0.9737,
+      "recall": 0.925,
+      "f1": 0.9487,
+      "roc_auc": 0.9938,
+      "cv_f1_mean": 0.8895,
+      "cv_f1_std": 0.0342
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.9749,
+      "precision": 0.9474,
+      "recall": 0.9,
+      "f1": 0.9231,
+      "roc_auc": 0.9742,
+      "cv_f1_mean": 0.8739,
+      "cv_f1_std": 0.0426
+    },
+    {
+      "model": "XGBoost",
+      "accuracy": 0.9749,
+      "precision": 0.9474,
+      "recall": 0.9,
+      "f1": 0.9231,
+      "roc_auc": 0.9951,
+      "cv_f1_mean": 0.897,
+      "cv_f1_std": 0.0368
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.9623,
+      "precision": 0.878,
+      "recall": 0.9,
+      "f1": 0.8889,
+      "roc_auc": 0.9063,
+      "cv_f1_mean": 0.8319,
+      "cv_f1_std": 0.032
+    },
+    {
+      "model": "MLP",
+      "accuracy": 0.9456,
+      "precision": 0.8,
+      "recall": 0.9,
+      "f1": 0.8471,
+      "roc_auc": 0.9692,
+      "cv_f1_mean": 0.8428,
+      "cv_f1_std": 0.058
+    }
+  ],
+  "ablation": [
+    {
+      "setting": "raw features, SMOTE",
+      "model": "Logistic Regression",
+      "f1": 0.8642,
+      "recall": 0.875,
+      "roc_auc": 0.9431
+    },
+    {
+      "setting": "raw features, SMOTE",
+      "model": "Decision Tree",
+      "f1": 0.8434,
+      "recall": 0.875,
+      "roc_auc": 0.9294
+    },
+    {
+      "setting": "raw features, SMOTE",
+      "model": "Random Forest",
+      "f1": 0.8861,
+      "recall": 0.875,
+      "roc_auc": 0.9933
+    },
+    {
+      "setting": "raw features, SMOTE",
+      "model": "XGBoost",
+      "f1": 0.9091,
+      "recall": 0.875,
+      "roc_auc": 0.9923
+    },
+    {
+      "setting": "raw features, SMOTE",
+      "model": "MLP",
+      "f1": 0.8608,
+      "recall": 0.85,
+      "roc_auc": 0.9534
+    },
+    {
+      "setting": "raw + derived, no SMOTE",
+      "model": "Logistic Regression",
+      "f1": 0.9189,
+      "recall": 0.85,
+      "roc_auc": 0.9868
+    },
+    {
+      "setting": "raw + derived, no SMOTE",
+      "model": "Decision Tree",
+      "f1": 0.8947,
+      "recall": 0.85,
+      "roc_auc": 0.8599
+    },
+    {
+      "setting": "raw + derived, no SMOTE",
+      "model": "Random Forest",
+      "f1": 0.9351,
+      "recall": 0.9,
+      "roc_auc": 0.9937
+    },
+    {
+      "setting": "raw + derived, no SMOTE",
+      "model": "XGBoost",
+      "f1": 0.8919,
+      "recall": 0.825,
+      "roc_auc": 0.9945
+    },
+    {
+      "setting": "raw + derived, no SMOTE",
+      "model": "MLP",
+      "f1": 0.9114,
+      "recall": 0.9,
+      "roc_auc": 0.9554
+    },
+    {
+      "setting": "raw + derived, SMOTE (main)",
+      "model": "Logistic Regression",
+      "f1": 0.9231,
+      "recall": 0.9,
+      "roc_auc": 0.9742
+    },
+    {
+      "setting": "raw + derived, SMOTE (main)",
+      "model": "Decision Tree",
+      "f1": 0.8889,
+      "recall": 0.9,
+      "roc_auc": 0.9063
+    },
+    {
+      "setting": "raw + derived, SMOTE (main)",
+      "model": "Random Forest",
+      "f1": 0.9487,
+      "recall": 0.925,
+      "roc_auc": 0.9938
+    },
+    {
+      "setting": "raw + derived, SMOTE (main)",
+      "model": "XGBoost",
+      "f1": 0.9231,
+      "recall": 0.9,
+      "roc_auc": 0.9951
+    },
+    {
+      "setting": "raw + derived, SMOTE (main)",
+      "model": "MLP",
+      "f1": 0.8471,
+      "recall": 0.9,
+      "roc_auc": 0.9692
+    }
+  ],
+  "shap_top_features": {
+    "Followers / following": 0.1486,
+    "Posts (log)": 0.0821,
+    "Number of posts": 0.0639,
+    "Followers (log)": 0.0601,
+    "Followers": 0.0476,
+    "Following (log)": 0.0312
+  },
+  "generalization": "pending: fewer than 50 agreed Indian labels in data/indian/indian_accounts.csv",
+  "best_model": "Random Forest"
+}

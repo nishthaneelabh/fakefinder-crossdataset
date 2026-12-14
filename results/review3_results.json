@@ -1,0 +1,81 @@
+{
+  "tuning": [
+    {
+      "model": "Random Forest",
+      "default_cv_f1": 0.8895407069,
+      "tuned_cv_f1": 0.8953136114,
+      "tuned_test_accuracy": 0.9707112971,
+      "tuned_test_precision": 0.9230769231,
+      "tuned_test_recall": 0.9,
+      "tuned_test_f1": 0.9113924051,
+      "tuned_test_roc_auc": 0.9942211055,
+      "best_params": {
+        "max_depth": 6,
+        "max_features": "log2",
+        "min_samples_leaf": 5,
+        "n_estimators": 407
+      }
+    },
+    {
+      "model": "XGBoost",
+      "default_cv_f1": 0.8970444749,
+      "tuned_cv_f1": 0.9054446042,
+      "tuned_test_accuracy": 0.9707112971,
+      "tuned_test_precision": 0.9459459459,
+      "tuned_test_recall": 0.875,
+      "tuned_test_f1": 0.9090909091,
+      "tuned_test_roc_auc": 0.9939698492,
+      "best_params": {
+        "colsample_bytree": 0.8048,
+        "learning_rate": 0.0553,
+        "max_depth": 5,
+        "min_child_weight": 1,
+        "n_estimators": 566,
+        "subsample": 0.759
+      }
+    }
+  ],
+  "best_tuned_model": "XGBoost",
+  "case_studies": {
+    "caught_fake": {
+      "p_fake": 1.0,
+      "true_label": 1,
+      "profile": {
+        "posts": 0.0,
+        "followers": 63.0,
+        "following": 2318.0,
+        "has_profile_pic": 1.0,
+        "bio_length": 0.0,
+        "username_length": 9.0,
+        "username_digits": 4.0
+      }
+    },
+    "missed_fake": {
+      "p_fake": 0.489,
+      "true_label": 1,
+      "profile": {
+        "posts": 2.0,
+        "followers": 643.0,
+        "following": 2240.0,
+        "has_profile_pic": 1.0,
+        "bio_length": 0.0,
+        "username_length": 11.0,
+        "username_digits": 1.0
+      }
+    },
+    "false_alarm": {
+      "p_fake": 0.984,
+      "true_label": 0,
+      "profile": {
+        "posts": 3.0,
+        "followers": 116.0,
+        "following": 1265.0,
+        "has_profile_pic": 1.0,
+        "bio_length": 75.0,
+        "username_length": 18.0,
+        "username_digits": 0.0
+      }
+    }
+  },
+  "indian_feature_test": "pending: fewer than 50 agreed Indian labels"
+}

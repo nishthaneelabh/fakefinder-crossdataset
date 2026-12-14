@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FakeFinder project</title>
+<meta name="claude:search" content="Project website for FakeFinder, a student machine learning project that detects fake Instagram accounts from public profile numbers. Visitors type in an account's posts, followers and following and get a fake-or-real estimate with the top reasons. It also shows how the system works, model results, what gives fake accounts away, and the plan for an Indian dataset. Looks like a clean product landing page with a steel-grey control panel and red alarm accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#4a5258,#a7b0b7);--steel:light-dark(#d5dbe0,#22272b);--panel:light-dark(#ffffff,#1c2024);--line:light-dark(#b9c2c9,#343b41);--red:#e8251a;--ok:light-dark(#1f6b4a,#5fc597)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:58px;flex-wrap:wrap}
+nav b{font-family:"Inter Tight",sans-serif;font-size:19px;margin-right:auto}
+nav b i{font-style:normal;color:var(--red)}
+nav a{text-decoration:none;font-size:15px;color:var(--mute)}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+nav .gh{color:var(--ink);font-weight:600;border:1.5px solid var(--ink);border-radius:6px;padding:6px 12px}
+@media(max-width:760px){nav .opt{display:none}}
+</style>
+<nav><div class="wrap">
+  <b>Fake<i>Finder</i></b>
+  <a class="opt" href="#check">Check an account</a>
+  <a class="opt" href="#how">How it works</a>
+  <a class="opt" href="#results">Results</a>
+  <a class="opt" href="#india">Indian data</a>
+  <a class="gh" href="https://github.com/nishthaneelabh/fakefinder-crossdataset">GitHub</a>
+</div></nav>
+
+<style>
+#check{background:var(--steel)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hero h1{font-size:clamp(36px,5.4vw,58px);margin:6px 0 18px}
+.hero p{max-width:46ch;color:var(--mute);font-size:17px;margin:0 0 14px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.facts div{font-size:14px;color:var(--mute)}
+.facts strong{display:block;font:600 30px/1.1 "Inter Tight",sans-serif;color:var(--ink)}
+.console{background:var(--panel);border:1.5px solid var(--ink);border-radius:12px;padding:clamp(16px,2.4vw,28px);box-shadow:6px 6px 0 var(--ink)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.presets span{font-size:14px;color:var(--mute);align-self:center;margin-right:4px}
+button{font:inherit;cursor:pointer}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:15px}
+.chip:hover{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid .w2{grid-column:span 2}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+input[type=number],input[type=text]{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.checks{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 4px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:400;font-size:15px;min-height:44px;margin:0;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--red)}
+.readout{margin-top:18px;border-top:1.5px solid var(--ink);padding-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:center}
+.pct{font:700 clamp(44px,6vw,64px)/1 "Inter Tight",sans-serif}
+.verdict{font:600 22px/1.2 "Inter Tight",sans-serif}
+.meter{grid-column:1/-1;height:12px;border-radius:6px;background:var(--steel);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ink);transition:width .35s}
+.fake .pct,.fake .verdict{color:var(--red)}.fake .meter i{background:var(--red)}
+.real .verdict,.real .pct{color:var(--ok)}.real .meter i{background:var(--ok)}
+.why{grid-column:1/-1;margin:6px 0 0;padding:0;list-style:none}
+.why li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.why em{font-style:normal;font-weight:600;white-space:nowrap}
+.why .f{color:var(--red)}.why .r{color:var(--ok)}
+.note{grid-column:1/-1;font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:880px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid .w2{grid-column:1/-1}}
+</style>
+<section class="band" id="check"><div class="wrap hero">
+  <div>
+    <h1>Is this Instagram account real?</h1>
+    <p>FakeFinder reads the numbers anyone can see on a public profile and estimates whether the account is fake. It also tells you why.</p>
+    <p>Try one of the examples, or type in an account you're curious about. Nothing you type leaves this page.</p>
+    <div class="facts">
+      <div><strong>1,194</strong>accounts in training data</div>
+      <div><strong>0.949</strong>best F1 score so far</div>
+      <div><strong>14</strong>profile features</div>
+    </div>
+  </div>
+  <form class="console" id="f" autocomplete="off">
+    <div class="presets"><span>Examples:</span>
+      <button type="button" class="chip" data-p="fake">Likely fake</button>
+      <button type="button" class="chip" data-p="real">Everyday user</button>
+      <button type="button" class="chip" data-p="edge">Borderline</button>
+    </div>
+    <div class="grid">
+      <div><label for="posts">Posts</label><input id="posts" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="followers">Followers</label><input id="followers" type="number" min="0" inputmode="numeric"></div>
+      <div><label for="following">Following</label><input id="following" type="number" min="0" inputmode="numeric"></div>
+      <div class="w2"><label for="user">Username</label><input id="user" type="text" spellcheck="false"></div>
+      <div><label for="bio">Bio length</label><input id="bio" type="number" min="0" inputmode="numeric"></div>
+    </div>
+    <div class="checks">
+      <label><input id="pic" type="checkbox"> Has a profile picture</label>
+      <label><input id="priv" type="checkbox"> Private account</label>
+    </div>
+    <div class="readout" id="out" aria-live="polite">
+      <div class="pct" id="pct">–</div>
+      <div><div class="verdict" id="verdict">Enter a profile</div><div style="font-size:14px;color:var(--mute)">chance the account is fake</div></div>
+      <div class="meter"><i id="bar"></i></div>
+      <ul class="why" id="why"></ul>
+      <p class="note">This page runs a simplified 8-feature Logistic Regression model (cross-validated F1 0.874) right in your browser. The full Python app uses tuned XGBoost (0.905). It is an estimate, not a verdict: a person should check any flagged account.</p>
+    </div>
+  </form>
+</div></section>
+
+<style>
+#problem .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);border-top:1.5px solid var(--ink);padding-top:22px}
+#problem strong{display:block;font:700 clamp(36px,5vw,54px)/1 "Inter Tight",sans-serif;margin-bottom:8px}
+#problem .row div:first-child strong{color:var(--red)}
+#problem p{margin:0;color:var(--mute)}
+#problem small{display:block;margin-top:18px;font-size:13px;color:var(--mute)}
+@media(max-width:700px){#problem .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="problem"><div class="wrap">
+  <h2>India has the most Instagram users, and no detector built for them</h2>
+  <p class="lead">Fake accounts inflate follower counts, run giveaway and investment scams, and make brands pay for audiences that don't exist. Every public Instagram fake-account dataset we found was collected outside India.</p>
+  <div class="row">
+    <div><strong>480.55M</strong><p>Instagram users in India, the largest audience of any country (October 2025).</p></div>
+    <div><strong>≈95M</strong><p>Instagram accounts estimated to be automated in a 2018 industry study.</p></div>
+    <div><strong>24</strong><p>studies reviewed. None test on Indian accounts, and most give no reason for a verdict.</p></div>
+  </div>
+  <small>Sources: Statista / DataReportal (Oct 2025); Ghost Data estimate cited by Akyon &amp; Kalfaoglu (2019).</small>
+</div></section>
+
+<style>
+#how{background:var(--steel)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:12px}
+.steps li::before{content:counter(s);font:700 15px "Inter Tight",sans-serif;color:var(--red);display:block;margin-bottom:4px}
+.steps b{display:block;font:600 19px/1.2 "Inter Tight",sans-serif;margin-bottom:6px}
+.steps span{font-size:15px;color:var(--mute)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2>From a profile to an explained verdict</h2>
+  <p class="lead">Eight steps, all built with free tools in Python. Every number is typed by hand from public profiles; nothing is scraped.</p>
+  <ol class="steps">
+    <li><b>Collect</b><span>The public InstaFake dataset, plus Indian profiles gathered by hand.</span></li>
+    <li><b>Label</b><span>Two team members mark each Indian account separately; disagreements are dropped.</span></li>
+    <li><b>Features</b><span>8 profile numbers plus 6 derived ones, like followers ÷ following.</span></li>
+    <li><b>Balance</b><span>Only 17% of accounts are fake, so SMOTE adds examples, in training only.</span></li>
+    <li><b>Train</b><span>Five models: Logistic Regression, Decision Tree, Random Forest, XGBoost, MLP.</span></li>
+    <li><b>Evaluate</b><span>A held-out test set and 5-fold cross-validation.</span></li>
+    <li><b>Explain</b><span>SHAP shows which features pushed each decision.</span></li>
+    <li><b>Check</b><span>This page and a Streamlit app give a verdict with reasons.</span></li>
+  </ol>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
+.bars{list-style:none;margin:0;padding:0}
+.bars li{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.bars .t{height:26px;background:var(--steel);border-radius:3px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--mute)}
+.bars li.top .t i{background:var(--red)}
+.bars b{font-weight:600;text-align:right}
+.cap{font-size:14px;color:var(--mute);margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:1.5px solid var(--ink);padding:6px 8px 6px 0}
+td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+.pair li{grid-template-columns:9.5em minmax(0,1fr) 6.6em}
+.pair .t{position:relative;background:var(--steel)}
+.pair .t i{position:absolute;inset:0 auto 0 0}
+.pair .t i.a{background:var(--line)}
+.pair .t i.b{height:10px;top:8px;background:var(--red)}
+.key{display:flex;gap:18px;font-size:13px;color:var(--mute);margin:4px 0 10px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--line)}
+.key span.b::before{background:var(--red)}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.bars li,.pair li{grid-template-columns:7.2em minmax(0,1fr) 3.4em}.pair li{grid-template-columns:7.2em minmax(0,1fr) 6em}}
+</style>
+<section class="band" id="results"><div class="wrap">
+  <h2>Random Forest catches 37 of 40 unseen fakes</h2>
+  <p class="lead">Results on the public InstaFake dataset: 1,194 accounts, 200 fake. The test set holds 239 accounts the models never saw. With only 40 fakes in it, one account moves F1 by about 0.02, so cross-validated F1 is the steadier comparison.</p>
+  <div class="res">
+    <div>
+      <p class="cap">F1 score on the held-out test set</p>
+      <ul class="bars" id="f1bars"></ul>
+      <p class="cap" style="margin-top:26px">Effect of the derived features (F1, test set)</p>
+      <div class="key"><span>Raw features only</span><span class="b">Raw + derived (our setup)</span></div>
+      <ul class="bars pair" id="ablbars"></ul>
+    </div>
+    <div>
+      <p class="cap">Steadier measures</p>
+      <table><thead><tr><th>Model</th><th>ROC-AUC</th><th>CV F1</th></tr></thead><tbody id="mtab"></tbody></table>
+      <p class="cap" style="margin-top:16px">After hyperparameter tuning, XGBoost reaches the best cross-validated F1, 0.905, so the Python app uses it.</p>
+      <p class="cap" style="margin-top:22px">What gives a fake away (mean SHAP impact, Random Forest)</p>
+      <ul class="bars" id="shapbars"></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#india{background:var(--ink);color:var(--bg)}
+#india .lead{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:8px}
+.abc div{border-top:2px solid var(--bg);padding-top:12px}
+.abc b{font:700 34px/1 "Inter Tight",sans-serif;display:block;margin-bottom:6px}
+.abc div:last-child b{color:var(--red)}
+.abc h3{font-size:19px;margin-bottom:6px}
+.abc p{margin:0;font-size:15px;color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.prog{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;max-width:720px}
+.prog .t{grid-column:1/-1;height:14px;border:1.5px solid var(--bg);border-radius:7px;overflow:hidden}
+.prog .t i{display:block;height:100%;width:0;background:var(--red)}
+@media(max-width:700px){.abc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="india"><div class="wrap">
+  <h2>Next: does a global model work on Indian accounts?</h2>
+  <p class="lead">The team is labelling 400 public Indian accounts by hand, each checked by two people. We then train the same model three ways and test all three on the same unseen Indian accounts.</p>
+  <div class="abc">
+    <div><b>A</b><h3>Global data only</h3><p>How well existing approaches work on Indian accounts.</p></div>
+    <div><b>B</b><h3>Indian data only</h3><p>How far a purely local model gets.</p></div>
+    <div><b>C</b><h3>Global + Indian</h3><p>How much adding Indian data helps. The gap between A and C is the main result.</p></div>
+  </div>
+  <div class="prog">
+    <span>Indian accounts labelled</span><span id="progn">0 of 400</span>
+    <div class="t"><i id="progbar"></i></div>
+  </div>
+</div></section>
+
+<style>
+#team .people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#team .people div{border-top:1.5px solid var(--ink);padding-top:12px}
+#team h3{font-size:20px;margin-bottom:4px}
+#team p{margin:0;color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:700px){#team .people{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="team"><div class="wrap">
+  <h2>The team</h2>
+  <p class="lead">A project for the Artificial Intelligence and Machine Learning course, Digital Assignment.</p>
+  <div class="people">
+    <div><h3>Nishtha Neelabh</h3><p>Reg. No. 25BCE5549. Labelling guide, data collection, India-specific features</p></div>
+    <div><h3>Member 2</h3><p>Model training, evaluation, the A/B/C experiment</p></div>
+    <div><h3>Member 3</h3><p>SHAP explanations, web app, paper</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <span>Code, data guide and results: <a href="https://github.com/nishthaneelabh/fakefinder-crossdataset">github.com/nishthaneelabh/fakefinder-crossdataset</a></span>
+  <span>Public profile data only. No scraping. No usernames stored.</span>
+</div></footer>
+
+<script>
+{
+const M = {"features": ["log_posts", "log_followers", "log_following", "has_profile_pic", "is_private", "bio_length", "username_length", "username_digit_share"], "mean": [2.809573, 5.341765, 6.059267, 0.922513, 0.640838, 23.692147, 11.136126, 0.043249], "scale": [1.768796, 1.373554, 1.117098, 0.267362, 0.479755, 34.109732, 2.987987, 0.109487], "coef": [-1.517831, -2.921021, 1.546033, -0.348429, -0.934097, -0.17825, -0.051948, 0.506685], "intercept": -3.10433};
+const NAMES = {posts:"Posts",followers:"Followers",following:"Following",has_profile_pic:"Profile picture",is_private:"Private account",bio_length:"Bio length",username_length:"Username length",username_digit_share:"Digits in username"};
+const PRESETS = {
+  fake:{posts:0,followers:14,following:2380,user:"priya83920174",bio:0,pic:false,priv:false},
+  real:{posts:212,followers:640,following:410,user:"ananya.travels",bio:58,pic:true,priv:false},
+  edge:{posts:3,followers:116,following:1265,user:"rahul_photography_",bio:75,pic:true,priv:false}
+};
+const $ = id => document.getElementById(id);
+const fields = ["posts","followers","following","user","bio","pic","priv"];
+const fmt = n => n.toLocaleString("en-IN", {maximumFractionDigits: 2});
+
+function setForm(p){ for (const k of fields){ const el=$(k); if (el.type==="checkbox") el.checked=p[k]; else el.value=p[k]; } run(); }
+function read(){
+  const num = id => Math.max(0, Number($(id).value) || 0);
+  const u = $("user").value;
+  const x = {posts:num("posts"), followers:num("followers"), following:num("following"),
+    has_profile_pic:$("pic").checked?1:0, is_private:$("priv").checked?1:0, bio_length:num("bio"),
+    username_length:u.length, username_digits:(u.match(/[0-9]/g)||[]).length};
+  x.follower_following_ratio = x.followers/(x.following+1);
+  x.posts_per_follower = x.posts/(x.followers+1);
+  x.username_digit_share = x.username_digits/Math.max(x.username_length,1);
+  x.log_posts = Math.log1p(x.posts); x.log_followers = Math.log1p(x.followers); x.log_following = Math.log1p(x.following);
+  return x;
+}
+function run(){
+  const x = read();
+  let logit = M.intercept; const c = {};
+  M.features.forEach((f,i) => {
+    const v = M.coef[i]*((x[f]-M.mean[i])/M.scale[i]);
+    logit += v;
+    const base = f.startsWith("log_") ? f.slice(4) : f;
+    c[base] = (c[base]||0) + v;
+  });
+  const p = 1/(1+Math.exp(-logit));
+  const fake = p >= 0.5;
+  $("out").className = "readout " + (fake ? "fake" : "real");
+  $("pct").textContent = Math.round(p*100) + "%";
+  $("verdict").textContent = fake ? "Likely fake" : "Likely real";
+  $("bar").style.width = (p*100).toFixed(1) + "%";
+  const top = Object.entries(c).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3);
+  const ratioLike = [];
+  const show = (k) => k==="has_profile_pic"||k==="is_private" ? (x[k]?"yes":"no") : k==="username_digit_share" ? `${x.username_digits} of ${x.username_length} characters` : fmt(x[k]);
+  $("why").innerHTML = "";
+  for (const [k,v] of top){
+    const li = document.createElement("li");
+    const s = document.createElement("span"); s.textContent = `${NAMES[k]}: ${show(k)}`;
+    const e = document.createElement("em"); e.className = v>0?"f":"r"; e.textContent = v>0 ? "points to fake" : "points to real";
+    li.append(s,e); $("why").append(li);
+  }
+}
+document.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => setForm(PRESETS[b.dataset.p])));
+$("f").addEventListener("input", run);
+$("f").addEventListener("submit", e => e.preventDefault());
+setForm(PRESETS.fake);
+
+const RES = [
+  {m:"Random Forest", f1:.949, auc:.994, cv:.890, raw:.886},
+  {m:"Logistic Regression", f1:.923, auc:.974, cv:.874, raw:.864},
+  {m:"XGBoost", f1:.923, auc:.995, cv:.897, raw:.909},
+  {m:"Decision Tree", f1:.889, auc:.906, cv:.832, raw:.843},
+  {m:"MLP", f1:.847, auc:.969, cv:.843, raw:.861}
+];
+$("f1bars").innerHTML = RES.map((r,i)=>`<li class="${i===0?'top':''}"><span>${r.m}</span><span class="t"><i style="width:${r.f1*100}%"></i></span><b>${r.f1.toFixed(3)}</b></li>`).join("");
+$("ablbars").innerHTML = RES.map(r=>`<li><span>${r.m}</span><span class="t"><i class="a" style="width:${r.raw*100}%"></i><i class="b" style="width:${r.f1*100}%"></i></span><b>${r.raw.toFixed(2)} → ${r.f1.toFixed(2)}</b></li>`).join("");
+$("mtab").innerHTML = RES.map(r=>`<tr><td>${r.m}</td><td>${r.auc.toFixed(3)}</td><td>${r.cv.toFixed(3)}</td></tr>`).join("");
+const SH = [["Followers ÷ following",.1486],["Posts (log)",.0821],["Number of posts",.0639],["Followers (log)",.0601],["Followers",.0476],["Following (log)",.0312]];
+$("shapbars").innerHTML = SH.map((s,i)=>`<li class="${i===0?'top':''}"><span>${s[0]}</span><span class="t"><i style="width:${s[1]/SH[0][1]*100}%"></i></span><b>${s[1].toFixed(3)}</b></li>`).join("");
+
+const LABELLED = 0, TARGET = 400;
+$("progn").textContent = `${LABELLED.toLocaleString("en-IN")} of ${TARGET.toLocaleString("en-IN")}`;
+$("progbar").style.width = Math.min(100, LABELLED/TARGET*100) + "%";
+}
+</script>
+</body>
+</html>

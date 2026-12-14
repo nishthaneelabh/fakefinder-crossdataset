@@ -1,0 +1,5 @@
+dataset,label,median_posts,median_followers,median_following,share_with_profile_pic,share_private,median_bio_length,mean_username_digit_share
+InstaFake,real,30.0,345.0,419.5,0.987,0.724,12.0,0.023
+InstaFake,fake,0.0,29.5,1446.5,0.605,0.325,0.0,0.151
+Kaggle,real,65.0,577.0,438.0,0.994,0.434,28.5,0.042
+Kaggle,fake,0.0,43.5,76.0,0.428,0.305,0.0,0.291
