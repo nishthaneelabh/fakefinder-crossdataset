@@ -66,6 +66,7 @@ body{background:var(--ff-bg);color:var(--ff-ink);overflow-x:clip}
     <a href="#checker" class="active"><i class="bi bi-search"></i><span>Checker</span></a>
     <a href="#results"><i class="bi bi-bar-chart-line"></i><span>Results</span></a>
     <a href="#why"><i class="bi bi-lightbulb"></i><span>Why</span></a>
+    <a href="#fix"><i class="bi bi-wrench-adjustable"></i><span>Fixes</span></a>
     <a href="#how"><i class="bi bi-diagram-3"></i><span>How it works</span></a>
     <a href="#about"><i class="bi bi-people"></i><span>About</span></a>
     <a href="https://github.com/nishthaneelabh/fakefinder-crossdataset"><i class="bi bi-github"></i><span>GitHub</span></a>
@@ -173,7 +174,7 @@ body{background:var(--ff-bg);color:var(--ff-ink);overflow-x:clip}
       </div>
       <div class="col-xl-5 d-flex flex-column gap-3">
         <div class="ff-card p-4 flex-fill"><div class="d-flex gap-3"><div class="ff-icon red"><i class="bi bi-exclamation-triangle"></i></div><div><div class="fw-bold mb-1">What goes wrong</div><div class="ff-muted small">On new accounts it misses about 4 in 10 fakes. When it does say "fake", it's almost always right.</div></div></div></div>
-        <div class="ff-card p-4 flex-fill"><div class="d-flex gap-3"><div class="ff-icon"><i class="bi bi-sliders"></i></div><div><div class="fw-bold mb-1">The easy fix</div><div class="ff-muted small">Check a small sample of the new accounts by hand and adjust how strict the model is. The score goes back up to 87.</div></div></div></div>
+        <div class="ff-card p-4 flex-fill"><div class="d-flex gap-3"><div class="ff-icon"><i class="bi bi-sliders"></i></div><div><div class="fw-bold mb-1">The easy fix</div><div class="ff-muted small">Check just 25 of the new accounts by hand and adjust how strict the model is. The score goes back up to about 86.</div></div></div></div>
       </div>
     </div>
   </section>
@@ -192,6 +193,31 @@ body{background:var(--ff-bg);color:var(--ff-ink);overflow-x:clip}
         <div class="ff-cmp small"><div class="d-flex justify-content-between"><span>Fake accounts</span><span>76</span></div><div class="progress mb-2"><div class="progress-bar" style="width:5%;background:var(--ff-red)"></div></div><div class="d-flex justify-content-between"><span>Real accounts</span><span>438</span></div><div class="progress"><div class="progress-bar" style="width:30%;background:#9db0c4"></div></div></div></div></div>
     </div>
     <div class="ff-card p-4 mt-3"><div class="d-flex gap-3 align-items-start"><div class="ff-icon amber"><i class="bi bi-flag"></i></div><div><div class="fw-bold mb-1">Lesson</div><div class="ff-muted">A detector that thinks "follows too many people = fake" misses fakes that don't. Before using one somewhere new, such as in India, test it on a small labelled sample of local accounts.</div></div></div></div>
+  </section>
+
+<style>
+.ff-mini{display:flex;flex-direction:column;gap:12px}
+.ff-mini .row-l{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.92rem}
+.ff-mini .row-l b{font-size:1.15rem}
+.ff-mini .progress{height:12px;border-radius:6px;background:var(--ff-soft)}
+.ff-pill{font-size:.75rem;font-weight:600;border-radius:999px;padding:.15rem .6rem;white-space:nowrap}
+.ff-pill.bad{background:rgba(229,72,77,.12);color:var(--ff-red)}.ff-pill.ok{background:rgba(15,163,163,.14);color:var(--ff-teal-dark)}
+</style>
+  <section class="ff-panel" id="fix">
+    <h2><i class="bi bi-wrench-adjustable text-success"></i> What fixes it</h2>
+    <p class="sub">We tested how much hand-checking a new place needs, and whether we can skip it.</p>
+    <div class="row g-3">
+      <div class="col-lg-6"><div class="ff-card p-4 h-100">
+        <div class="d-flex gap-3 align-items-start mb-3"><div class="ff-icon"><i class="bi bi-check2-square"></i></div><div><div class="fw-bold">With a few hand-checked accounts</div><div class="small ff-muted">Score on the new accounts (out of 100)</div></div></div>
+        <div class="ff-mini" id="fixbars"></div>
+        <div class="small ff-muted mt-3">About 100 hand-checked accounts is enough to start in a new place, such as India.</div>
+      </div></div>
+      <div class="col-lg-6"><div class="ff-card p-4 h-100">
+        <div class="d-flex gap-3 align-items-start mb-3"><div class="ff-icon red"><i class="bi bi-x-octagon"></i></div><div><div class="fw-bold">Without checking any accounts</div><div class="small ff-muted">Three automatic tricks, compared with doing nothing (75)</div></div></div>
+        <ul class="ff-reasons" id="nofix"></ul>
+        <div class="small ff-muted mt-3">They fail because fake accounts behave differently in each place, not just on a different scale.</div>
+      </div></div>
+    </div>
   </section>
 
 <style>
@@ -241,19 +267,32 @@ const BARS = [
 ];
 $("bars").innerHTML = BARS.map(b => `<div class="mb-3"><div class="d-flex justify-content-between align-items-center mb-1"><span class="small fw-semibold">${b[0]}</span><span class="val" style="color:${b[2] === "pb-bad" ? "var(--ff-red)" : "inherit"}">${b[1]}</span></div><div class="progress"><div class="progress-bar ${b[2]}" style="width:${b[1]}%"></div></div></div>`).join("");
 
+const FIX = [
+  ["No checking", 75, "var(--ff-red)"],
+  ["Check 25 accounts, adjust strictness", 86, "var(--ff-teal)"],
+  ["Check 100 accounts, train a new model", 90, "var(--ff-teal)"]
+];
+$("fixbars").innerHTML = FIX.map(f => `<div><div class="row-l"><span>${f[0]}</span><b style="color:${f[2]}">${f[1]}</b></div><div class="progress"><div class="progress-bar" style="width:${f[1]}%;background:${f[2]}"></div></div></div>`).join("");
+const NOFIX = [
+  ["Rescale each dataset to its own average", 0],
+  ["Rank accounts within each dataset", 66],
+  ["Guess the new share of fakes", 39]
+];
+$("nofix").innerHTML = NOFIX.map(n => `<li><span>${n[0]}</span><span class="ff-pill bad">${n[1]} · worse</span></li>`).join("");
+
 const STEPS = [
   ["Collect two datasets", "1,194 and 696 real and fake Instagram accounts, gathered by different people."],
   ["Use the same clues", "Both are reduced to the profile numbers they share: posts, followers, following, bio and username."],
   ["Train five AI models", "From simple Logistic Regression to Random Forest and XGBoost."],
   ["Learn on one, test on the other", "Each model is scored on accounts from the other dataset, five times over."],
-  ["Explain the result", "SHAP shows which clues each model relies on, and why they stop working."]
+  ["Explain and fix", "SHAP shows which clues each model relies on. Then we test how many hand-checked accounts fix the problem."]
 ];
 $("steps").innerHTML = STEPS.map((s, i) => `<li><span class="n">${i + 1}</span><div><div class="fw-semibold">${s[0]}</div><div class="small ff-muted">${s[1]}</div></div></li>`).join("");
 
 // highlight the sidebar link for the section on screen
 const links = [...document.querySelectorAll("#nav a[href^='#']")];
 const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id)); }); }, {rootMargin: "-30% 0px -60% 0px"});
-["checker","results","why","how","about"].forEach(id => io.observe($(id)));
+["checker","results","why","fix","how","about"].forEach(id => io.observe($(id)));
 
 // in-browser checker: 8-feature Logistic Regression (scripts/export_browser_model.py)
 const M = {"features": ["log_posts", "log_followers", "log_following", "has_profile_pic", "is_private", "bio_length", "username_length", "username_digit_share"], "mean": [2.809573, 5.341765, 6.059267, 0.922513, 0.640838, 23.692147, 11.136126, 0.043249], "scale": [1.768796, 1.373554, 1.117098, 0.267362, 0.479755, 34.109732, 2.987987, 0.109487], "coef": [-1.517831, -2.921021, 1.546033, -0.348429, -0.934097, -0.17825, -0.051948, 0.506685], "intercept": -3.10433};

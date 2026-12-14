@@ -1,0 +1,17 @@
+direction,model,method,f1_mean,f1_std,recall_mean,recall_std,precision_mean,precision_std,roc_auc_mean,roc_auc_std,estimated_fake_share_mean,estimated_fake_share_std
+InstaFake to Kaggle,Random Forest,No fix (A),0.7487,0.0438,0.6045,0.0573,0.9878,0.0122,0.9594,0.0066,,
+InstaFake to Kaggle,Random Forest,Per-dataset scaling,0.0038,0.0085,0.0019,0.0043,0.2,0.4472,0.9418,0.0118,,
+InstaFake to Kaggle,Random Forest,Per-dataset ranks,0.6639,0.0723,0.5105,0.0877,0.9651,0.0175,0.9101,0.0165,,
+InstaFake to Kaggle,Random Forest,Prior-shift correction,0.3868,0.0171,0.2399,0.0132,1.0,0.0,0.9594,0.0066,0.1789,0.0123
+InstaFake to Kaggle,Logistic Regression,No fix (A),0.8362,0.0311,0.7754,0.0341,0.9076,0.0279,0.909,0.0294,,
+InstaFake to Kaggle,Logistic Regression,Per-dataset scaling,0.559,0.0635,0.3914,0.0607,0.9893,0.0147,0.9643,0.0073,,
+InstaFake to Kaggle,Logistic Regression,Per-dataset ranks,0.7182,0.05,0.5623,0.0617,1.0,0.0,0.9775,0.0069,,
+InstaFake to Kaggle,Logistic Regression,Prior-shift correction,0.8216,0.0372,0.7485,0.0404,0.9108,0.0326,0.909,0.0294,0.4171,0.0089
+Kaggle to InstaFake,Random Forest,No fix (A),0.7905,0.0233,0.9733,0.019,0.6655,0.0248,0.98,0.0057,,
+Kaggle to InstaFake,Random Forest,Per-dataset scaling,0.5731,0.0144,0.99,0.0091,0.4033,0.0137,0.9648,0.0106,,
+Kaggle to InstaFake,Random Forest,Per-dataset ranks,0.5915,0.0173,0.99,0.0091,0.4219,0.0183,0.9576,0.0086,,
+Kaggle to InstaFake,Random Forest,Prior-shift correction,0.8209,0.0251,0.8167,0.0204,0.8254,0.0321,0.98,0.0057,0.1757,0.0029
+Kaggle to InstaFake,Logistic Regression,No fix (A),0.8284,0.0141,0.9733,0.0253,0.7213,0.0165,0.9915,0.0042,,
+Kaggle to InstaFake,Logistic Regression,Per-dataset scaling,0.6743,0.0101,0.99,0.0149,0.5113,0.0091,0.9872,0.0053,,
+Kaggle to InstaFake,Logistic Regression,Per-dataset ranks,0.5568,0.0199,0.9967,0.0075,0.3865,0.019,0.979,0.0077,,
+Kaggle to InstaFake,Logistic Regression,Prior-shift correction,0.8752,0.0333,0.9,0.0391,0.8521,0.0342,0.9915,0.0042,0.1934,0.002

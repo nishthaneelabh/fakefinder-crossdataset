@@ -1,0 +1,13 @@
+model,comparison,meaning,mean_difference,diff_ci95_low,diff_ci95_high,t,p,p_holm
+Logistic Regression,A: source only vs in-domain,Score drops on the new dataset,-0.03904,-0.07173,-0.00636,-3.3164,0.02948,0.05896
+Logistic Regression,A + threshold vs A: source only,Re-tuning the threshold helps,0.0394,0.01402,0.06478,4.31065,0.01254,0.03762
+Logistic Regression,C: source + target vs A: source only,Adding new data to training helps,0.09381,0.0577,0.12992,7.21282,0.00196,0.00784
+Logistic Regression,B: target only vs C: source + target,Target-only vs combined,0.00539,-0.016,0.02677,0.69919,0.52296,0.52296
+Random Forest,A: source only vs in-domain,Score drops on the new dataset,-0.1473,-0.18961,-0.10498,-9.66404,0.00064,0.00257
+Random Forest,A + threshold vs A: source only,Re-tuning the threshold helps,0.12448,0.08374,0.16522,8.48327,0.00106,0.00303
+Random Forest,C: source + target vs A: source only,Adding new data to training helps,0.16653,0.11269,0.22038,8.58774,0.00101,0.00303
+Random Forest,B: target only vs C: source + target,Target-only vs combined,0.02119,0.00097,0.04141,2.90954,0.0437,0.0437
+XGBoost,A: source only vs in-domain,Score drops on the new dataset,-0.1479,-0.18916,-0.10664,-9.95186,0.00057,0.00115
+XGBoost,A + threshold vs A: source only,Re-tuning the threshold helps,0.08254,0.06379,0.10129,12.22416,0.00026,0.00103
+XGBoost,C: source + target vs A: source only,Adding new data to training helps,0.14954,0.11243,0.18665,11.18945,0.00036,0.00109
+XGBoost,B: target only vs C: source + target,Target-only vs combined,0.03372,0.02278,0.04467,8.55646,0.00102,0.00115
